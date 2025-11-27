@@ -1,0 +1,3195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="ReddyTalk.ai - AI-powered healthcare receptionist with Smart Refill™ technology. Never lose revenue to missed calls or cancellations again.">
+    <title>ReddyTalk.ai | AI Healthcare Receptionist with Smart Refill™</title>
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =============================================
+           CSS RESET & VARIABLES
+           ============================================= */
+        :root {
+            --primary: #0A2540;
+            --primary-light: #1A4B7C;
+            --secondary: #00D4AA;
+            --secondary-dark: #00B894;
+            --accent: #635BFF;
+            --warm: #FF7A5C;
+            --gold: #F59E0B;
+            --gold-light: #FBBF24;
+            --red: #EF4444;
+            --cream: #FDF8F3;
+            --light: #F6F9FC;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-400: #9CA3AF;
+            --text: #425466;
+            --text-light: #64748B;
+            --white: #FFFFFF;
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #0A2540 0%, #1A4B7C 100%);
+            --gradient-glow: linear-gradient(135deg, #00D4AA 0%, #00B894 100%);
+            --gradient-gold: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+            --gradient-premium: linear-gradient(135deg, #F59E0B 0%, #EF4444 50%, #EC4899 100%);
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(10, 37, 64, 0.08);
+            --shadow-md: 0 4px 12px rgba(10, 37, 64, 0.1);
+            --shadow-lg: 0 10px 40px rgba(10, 37, 64, 0.12);
+            --shadow-xl: 0 25px 60px rgba(10, 37, 64, 0.15);
+            
+            /* Spacing */
+            --container-max: 1200px;
+            --container-padding: 1.5rem;
+            
+            /* Transitions */
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--white);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        img, svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        input {
+            font-family: inherit;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Fraunces', Georgia, serif;
+            color: var(--primary);
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        /* =============================================
+           UTILITY CLASSES
+           ============================================= */
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* =============================================
+           BUTTONS
+           ============================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            line-height: 1;
+            transition: all var(--transition-normal);
+            white-space: nowrap;
+            min-height: 48px; /* Touch target */
+        }
+
+        .btn-primary {
+            background: var(--gradient-glow);
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(0, 212, 170, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 212, 170, 0.45);
+        }
+
+        .btn-gold {
+            background: var(--gradient-gold);
+            color: var(--primary);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.35);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(245, 158, 11, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-outline-white {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: var(--white);
+        }
+
+        .btn-outline-white:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* =============================================
+           NAVIGATION
+           ============================================= */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all var(--transition-normal);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            padding: 0.75rem 0;
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-glow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--white);
+            fill: none;
+        }
+
+        .logo-text {
+            font-family: 'Fraunces', serif;
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--text);
+            transition: color var(--transition-fast);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width var(--transition-normal);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: background var(--transition-fast);
+        }
+
+        .mobile-toggle:hover {
+            background: var(--light);
+        }
+
+        .hamburger {
+            width: 22px;
+            height: 16px;
+            position: relative;
+        }
+
+        .hamburger span {
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: all var(--transition-normal);
+        }
+
+        .hamburger span:nth-child(1) { top: 0; }
+        .hamburger span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+        .hamburger span:nth-child(3) { bottom: 0; }
+
+        .mobile-toggle.active .hamburger span:nth-child(1) {
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .mobile-toggle.active .hamburger span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active .hamburger span:nth-child(3) {
+            bottom: 50%;
+            transform: translateY(50%) rotate(-45deg);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 320px;
+            height: 100vh;
+            height: 100dvh;
+            background: var(--white);
+            z-index: 1001;
+            padding: 5rem 1.5rem 2rem;
+            transform: translateX(100%);
+            transition: transform var(--transition-normal);
+            overflow-y: auto;
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 37, 64, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--light);
+            transition: background var(--transition-fast);
+        }
+
+        .mobile-menu-close:hover {
+            background: var(--gray-200);
+        }
+
+        .mobile-menu-close svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--primary);
+        }
+
+        .mobile-nav-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .mobile-nav-list li {
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .mobile-nav-list a {
+            display: block;
+            padding: 1rem 0;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--primary);
+            transition: color var(--transition-fast);
+        }
+
+        .mobile-nav-list a:hover {
+            color: var(--secondary);
+        }
+
+        .mobile-menu .btn {
+            width: 100%;
+            margin-bottom: 0.75rem;
+        }
+
+        /* =============================================
+           HERO SECTION
+           ============================================= */
+        .hero {
+            padding: 8rem 0 5rem;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(ellipse, rgba(0, 212, 170, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(239, 68, 68, 0.1));
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+
+        .hero-badge span {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title .highlight {
+            background: var(--gradient-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title .highlight-gold {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--text);
+            margin-bottom: 2rem;
+            max-width: 520px;
+            line-height: 1.7;
+        }
+
+        .hero-description strong {
+            color: var(--primary);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: left;
+        }
+
+        .hero-stat-value {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .hero-stat-value .gold {
+            color: var(--gold);
+        }
+
+        .hero-stat-label {
+            font-size: 0.8125rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+            z-index: 2;
+        }
+
+        .phone-wrapper {
+            position: relative;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .phone-device {
+            background: var(--primary);
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: var(--shadow-xl), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+        }
+
+        .phone-screen {
+            background: var(--white);
+            border-radius: 30px;
+            overflow: hidden;
+            aspect-ratio: 9/16;
+        }
+
+        .phone-header {
+            background: var(--gradient-premium);
+            padding: 2rem 1rem 1.25rem;
+            text-align: center;
+        }
+
+        .phone-header h4 {
+            color: var(--white);
+            font-size: 0.9375rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .phone-header p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.75rem;
+        }
+
+        .phone-content {
+            padding: 1.25rem 1rem;
+        }
+
+        .caller-avatar {
+            width: 72px;
+            height: 72px;
+            background: var(--gradient-premium);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: callerPulse 2s infinite;
+        }
+
+        @keyframes callerPulse {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+
+        .caller-avatar svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--white);
+        }
+
+        .caller-info {
+            text-align: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .caller-name {
+            font-family: 'Fraunces', serif;
+            font-size: 1.125rem;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .caller-status {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .recovery-list {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(239, 68, 68, 0.05));
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 12px;
+            padding: 0.875rem;
+        }
+
+        .recovery-item {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            padding: 0.375rem 0;
+            opacity: 0;
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        .recovery-item:nth-child(1) { animation-delay: 0.3s; }
+        .recovery-item:nth-child(2) { animation-delay: 0.8s; }
+        .recovery-item:nth-child(3) { animation-delay: 1.3s; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .recovery-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6875rem;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .recovery-icon.emergency { background: var(--red); }
+        .recovery-icon.waiting { background: var(--gold); }
+        .recovery-icon.success { background: var(--secondary); }
+
+        .recovery-text {
+            font-size: 0.6875rem;
+            color: var(--text);
+            flex: 1;
+        }
+
+        .recovery-text strong {
+            color: var(--primary);
+        }
+
+        /* Floating Cards */
+        .float-card {
+            position: absolute;
+            background: var(--white);
+            border-radius: 14px;
+            padding: 0.75rem 1rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .float-card-1 {
+            top: 5%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .float-card-2 {
+            bottom: 25%;
+            right: -5%;
+            animation-delay: 1s;
+        }
+
+        .float-card-3 {
+            top: 50%;
+            left: -15%;
+            animation-delay: 2s;
+        }
+
+        .float-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .float-icon.green { background: rgba(0, 212, 170, 0.12); }
+        .float-icon.purple { background: rgba(99, 91, 255, 0.12); }
+        .float-icon.gold { background: rgba(245, 158, 11, 0.12); }
+
+        .float-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .float-text strong {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--primary);
+        }
+
+        .float-text span {
+            font-size: 0.6875rem;
+            color: var(--text-light);
+        }
+
+        /* =============================================
+           PREMIUM BANNER
+           ============================================= */
+        .premium-banner {
+            background: var(--gradient-primary);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 2px 2px, rgba(245, 158, 11, 0.08) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        .premium-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .premium-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            background: var(--gradient-gold);
+            padding: 0.375rem 0.875rem;
+            border-radius: 50px;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .premium-content h2 {
+            font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .premium-content h2 .gold {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .premium-content p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .premium-stats-row {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .premium-stat {
+            text-align: center;
+        }
+
+        .premium-stat-value {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            font-weight: 700;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .premium-stat-label {
+            font-size: 0.8125rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Algorithm Visual */
+        .algo-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+
+        .algo-title {
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .algo-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+        }
+
+        .algo-step {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 0.875rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 3px solid var(--gold);
+            transition: all var(--transition-fast);
+        }
+
+        .algo-step:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(4px);
+        }
+
+        .algo-num {
+            width: 28px;
+            height: 28px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .algo-text h4 {
+            font-size: 0.875rem;
+            color: var(--white);
+            margin-bottom: 0.125rem;
+        }
+
+        .algo-text p {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin: 0;
+        }
+
+        /* =============================================
+           SECTION STYLES
+           ============================================= */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background: var(--gradient-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.0625rem;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .bg-light {
+            background: var(--light);
+        }
+
+        .bg-cream {
+            background: var(--cream);
+        }
+
+        /* =============================================
+           AGENTS SECTION
+           ============================================= */
+        
+        /* Reddy Hero Card */
+        .reddy-card {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(239, 68, 68, 0.05));
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reddy-ribbon {
+            position: absolute;
+            top: 1.25rem;
+            right: -2.5rem;
+            background: var(--gradient-gold);
+            color: var(--primary);
+            font-size: 0.625rem;
+            font-weight: 700;
+            padding: 0.375rem 3rem;
+            transform: rotate(45deg);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .reddy-grid {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .reddy-avatar {
+            width: 88px;
+            height: 88px;
+            background: var(--gradient-premium);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--white);
+            box-shadow: 0 12px 30px rgba(245, 158, 11, 0.3);
+        }
+
+        .reddy-info h3 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .reddy-role {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .reddy-desc {
+            font-size: 0.9375rem;
+            color: var(--text);
+            max-width: 480px;
+            line-height: 1.6;
+        }
+
+        .reddy-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .reddy-stat-item {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 0.875rem;
+            text-align: center;
+        }
+
+        .reddy-stat-item .value {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .reddy-stat-item .label {
+            font-size: 0.6875rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        /* Agent Cards Grid */
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+
+        .agent-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .agent-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-glow);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-normal);
+        }
+
+        .agent-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .agent-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .agent-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .agent-card:nth-child(1) .agent-avatar { background: linear-gradient(135deg, #00D4AA, #00B894); }
+        .agent-card:nth-child(2) .agent-avatar { background: linear-gradient(135deg, #635BFF, #8B5CF6); }
+        .agent-card:nth-child(3) .agent-avatar { background: linear-gradient(135deg, #FF7A5C, #FF9A8B); }
+        .agent-card:nth-child(4) .agent-avatar { background: linear-gradient(135deg, #0A2540, #1A4B7C); }
+
+        .agent-name {
+            font-size: 1.125rem;
+            margin-bottom: 0.125rem;
+        }
+
+        .agent-role {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.625rem;
+        }
+
+        .agent-desc {
+            font-size: 0.8125rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .agent-features {
+            list-style: none;
+        }
+
+        .agent-features li {
+            font-size: 0.75rem;
+            color: var(--text);
+            padding: 0.25rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .agent-features li::before {
+            content: '✓';
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 0.6875rem;
+        }
+
+        /* =============================================
+           HOW REDDY WORKS
+           ============================================= */
+        .reddy-algo-section {
+            padding: 5rem 0;
+        }
+
+        .algo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .algo-content h2 {
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            margin-bottom: 1.25rem;
+        }
+
+        .algo-content h2 .gold {
+            color: var(--gold);
+        }
+
+        .algo-content > p {
+            font-size: 1.0625rem;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .problem-solution {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .info-box {
+            padding: 1.25rem;
+            border-radius: 12px;
+        }
+
+        .info-box.problem {
+            background: rgba(239, 68, 68, 0.08);
+            border-left: 3px solid var(--red);
+        }
+
+        .info-box.solution {
+            background: rgba(0, 212, 170, 0.08);
+            border-left: 3px solid var(--secondary);
+        }
+
+        .info-box h4 {
+            font-size: 0.9375rem;
+            margin-bottom: 0.375rem;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .info-box.problem h4 { color: var(--red); }
+        .info-box.solution h4 { color: var(--secondary); }
+
+        .info-box p {
+            font-size: 0.875rem;
+            color: var(--text);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Priority Queue Visual */
+        .queue-visual {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+
+        .queue-title {
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .queue-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+        }
+
+        .queue-item {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            background: var(--white);
+            border-radius: 10px;
+            padding: 0.875rem;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .queue-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .queue-priority {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .queue-priority.p1 { background: var(--red); }
+        .queue-priority.p2 { background: var(--gold); }
+        .queue-priority.p3 { background: var(--accent); }
+
+        .queue-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .queue-info strong {
+            display: block;
+            font-size: 0.8125rem;
+            color: var(--primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .queue-info span {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .queue-action {
+            background: var(--secondary);
+            color: var(--white);
+            font-size: 0.6875rem;
+            font-weight: 600;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .queue-arrow {
+            text-align: center;
+            padding: 0.5rem 0;
+            color: var(--gold);
+            font-size: 1.25rem;
+        }
+
+        .queue-result {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.15), rgba(0, 212, 170, 0.08));
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            padding: 0.875rem;
+            text-align: center;
+        }
+
+        .queue-result strong {
+            font-size: 0.875rem;
+            color: var(--secondary);
+        }
+
+        .queue-result span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 0.125rem;
+        }
+
+        /* =============================================
+           FEATURES SECTION
+           ============================================= */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.75rem;
+            transition: all var(--transition-normal);
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 15px 40px rgba(0, 212, 170, 0.1);
+        }
+
+        .feature-card.premium {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(239, 68, 68, 0.03));
+            border: 2px solid rgba(245, 158, 11, 0.25);
+        }
+
+        .feature-card.premium:hover {
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(245, 158, 11, 0.12);
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .feature-icon.teal { background: rgba(0, 212, 170, 0.12); }
+        .feature-icon.purple { background: rgba(99, 91, 255, 0.12); }
+        .feature-icon.orange { background: rgba(255, 122, 92, 0.12); }
+        .feature-icon.blue { background: rgba(10, 37, 64, 0.08); }
+        .feature-icon.gold { background: rgba(245, 158, 11, 0.12); }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.0625rem;
+            margin-bottom: 0.375rem;
+        }
+
+        .premium-tag {
+            display: inline-block;
+            background: var(--gradient-gold);
+            color: var(--primary);
+            font-size: 0.5625rem;
+            font-weight: 700;
+            padding: 0.1875rem 0.375rem;
+            border-radius: 3px;
+            text-transform: uppercase;
+            margin-left: 0.375rem;
+            vertical-align: middle;
+        }
+
+        .feature-card p {
+            font-size: 0.875rem;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        /* =============================================
+           HOW IT WORKS
+           ============================================= */
+        .how-section {
+            background: var(--gradient-primary);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .how-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.03) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        .how-section .section-tag {
+            background: rgba(0, 212, 170, 0.25);
+            -webkit-background-clip: unset;
+            -webkit-text-fill-color: var(--secondary);
+            background-clip: unset;
+            padding: 0.375rem 0.875rem;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        .how-section .section-title {
+            color: var(--white);
+        }
+
+        .how-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 1.25rem;
+        }
+
+        .step-num {
+            width: 48px;
+            height: 48px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 auto 1rem;
+            box-shadow: 0 8px 25px rgba(0, 212, 170, 0.4);
+        }
+
+        .step-card h3 {
+            font-size: 1rem;
+            color: var(--white);
+            margin-bottom: 0.375rem;
+        }
+
+        .step-card p {
+            font-size: 0.8125rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        /* =============================================
+           PRICING SECTION
+           ============================================= */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem 1.75rem;
+            position: relative;
+            transition: all var(--transition-normal);
+            border: 2px solid transparent;
+        }
+
+        .pricing-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--gold);
+            transform: scale(1.02);
+        }
+
+        .pricing-card.featured::before {
+            content: '★ Best Value';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-gold);
+            color: var(--primary);
+            font-size: 0.6875rem;
+            font-weight: 700;
+            padding: 0.375rem 1rem;
+            border-radius: 50px;
+            white-space: nowrap;
+        }
+
+        .plan-name {
+            font-size: 1.25rem;
+            margin-bottom: 0.375rem;
+        }
+
+        .plan-desc {
+            font-size: 0.8125rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .plan-price {
+            display: flex;
+            align-items: baseline;
+            gap: 0.125rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .price-currency {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .price-amount {
+            font-family: 'Fraunces', serif;
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .price-period {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .plan-minutes {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 1.25rem;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.8125rem;
+            color: var(--text);
+            padding: 0.375rem 0;
+        }
+
+        .plan-features li svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .plan-features li.premium {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+        }
+
+        /* =============================================
+           ROI CALCULATOR
+           ============================================= */
+        .roi-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.04), rgba(0, 212, 170, 0.04));
+        }
+
+        .roi-card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .roi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .roi-inputs h4,
+        .roi-results h4 {
+            font-size: 0.9375rem;
+            margin-bottom: 1.25rem;
+            color: var(--primary);
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.8125rem;
+            color: var(--text);
+            margin-bottom: 0.375rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color var(--transition-fast);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.875rem 1rem;
+            background: var(--light);
+            border-radius: 8px;
+            margin-bottom: 0.625rem;
+        }
+
+        .result-row.highlight {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(0, 212, 170, 0.1));
+            border: 2px solid var(--gold);
+        }
+
+        .result-label {
+            font-size: 0.8125rem;
+            color: var(--text);
+        }
+
+        .result-value {
+            font-family: 'Fraunces', serif;
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .result-row.highlight .result-value {
+            color: var(--gold);
+        }
+
+        /* =============================================
+           COMPLIANCE SECTION
+           ============================================= */
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .compliance-content h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 1rem;
+        }
+
+        .compliance-content p {
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 1.25rem;
+            line-height: 1.7;
+        }
+
+        .compliance-badges {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .compliance-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: var(--light);
+            border-radius: 8px;
+        }
+
+        .compliance-badge svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .compliance-badge span {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .security-card {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .security-list {
+            list-style: none;
+        }
+
+        .security-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(10, 37, 64, 0.08);
+        }
+
+        .security-list li:last-child {
+            border-bottom: none;
+        }
+
+        .security-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-glow);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .security-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--white);
+            fill: none;
+        }
+
+        .security-text strong {
+            display: block;
+            font-size: 0.875rem;
+            color: var(--primary);
+        }
+
+        .security-text span {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        /* =============================================
+           CTA SECTION
+           ============================================= */
+        .cta-section {
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.0625rem;
+            color: var(--text);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* =============================================
+           FOOTER
+           ============================================= */
+        .footer {
+            background: var(--primary);
+            padding: 4rem 0 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand .logo-text {
+            color: var(--white);
+        }
+
+        .footer-brand p {
+            font-size: 0.875rem;
+            line-height: 1.7;
+        }
+
+        .footer-column h4 {
+            font-size: 0.875rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            font-size: 0.8125rem;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            font-size: 0.8125rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.625rem;
+        }
+
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background var(--transition-fast);
+        }
+
+        .footer-social a:hover {
+            background: var(--secondary);
+        }
+
+        .footer-social svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--white);
+        }
+
+        /* =============================================
+           RESPONSIVE STYLES
+           ============================================= */
+        
+        /* Large screens down */
+        @media (max-width: 1200px) {
+            .agents-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .reddy-grid {
+                grid-template-columns: auto 1fr;
+            }
+
+            .reddy-stats {
+                grid-column: 1 / -1;
+                grid-template-columns: repeat(4, 1fr);
+                margin-top: 1rem;
+            }
+
+            .float-card {
+                display: none;
+            }
+        }
+
+        /* Tablets */
+        @media (max-width: 992px) {
+            :root {
+                --container-padding: 1.25rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .nav-actions .btn-outline {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .hero {
+                padding: 7rem 0 4rem;
+                min-height: auto;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+                text-align: center;
+            }
+
+            .hero-content {
+                order: 2;
+            }
+
+            .hero-visual {
+                order: 1;
+            }
+
+            .hero-description {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .phone-wrapper {
+                max-width: 260px;
+            }
+
+            .premium-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+                text-align: center;
+            }
+
+            .premium-stats-row {
+                justify-content: center;
+            }
+
+            .reddy-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .reddy-avatar {
+                margin: 0 auto;
+            }
+
+            .reddy-info h3 {
+                justify-content: center;
+            }
+
+            .reddy-desc {
+                margin: 0 auto;
+            }
+
+            .reddy-stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .algo-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+                margin: 0 auto;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .roi-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .compliance-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            :root {
+                --container-padding: 1rem;
+            }
+
+            .section {
+                padding: 4rem 0;
+            }
+
+            .section-header {
+                margin-bottom: 2rem;
+            }
+
+            .hero {
+                padding: 6rem 0 3rem;
+            }
+
+            .hero-title {
+                font-size: 1.75rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .hero-stat-value {
+                font-size: 1.625rem;
+            }
+
+            .hero-stat-label {
+                font-size: 0.75rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .phone-wrapper {
+                max-width: 220px;
+            }
+
+            .phone-device {
+                padding: 10px;
+                border-radius: 32px;
+            }
+
+            .phone-screen {
+                border-radius: 24px;
+            }
+
+            .premium-banner {
+                padding: 3.5rem 0;
+            }
+
+            .premium-content h2 {
+                font-size: 1.375rem;
+            }
+
+            .premium-stats-row {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .agents-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reddy-card {
+                padding: 1.5rem;
+            }
+
+            .reddy-ribbon {
+                font-size: 0.5rem;
+                padding: 0.3rem 2.5rem;
+                top: 1rem;
+                right: -2.75rem;
+            }
+
+            .reddy-avatar {
+                width: 72px;
+                height: 72px;
+                font-size: 1.875rem;
+            }
+
+            .reddy-info h3 {
+                font-size: 1.25rem;
+            }
+
+            .reddy-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.625rem;
+            }
+
+            .reddy-stat-item .value {
+                font-size: 1.25rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .roi-card {
+                padding: 1.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-brand .logo {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .cta-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-actions .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+
+        /* Small mobile */
+        @media (max-width: 480px) {
+            .btn {
+                padding: 0.75rem 1.375rem;
+                font-size: 0.875rem;
+            }
+
+            .btn-large {
+                padding: 0.875rem 1.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-stat {
+                text-align: center;
+            }
+
+            .phone-wrapper {
+                max-width: 200px;
+            }
+
+            .queue-item {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .queue-action {
+                width: 100%;
+                text-align: center;
+            }
+
+            .compliance-badges {
+                flex-direction: column;
+            }
+
+            .compliance-badge {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="navbar-inner">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" stroke-width="2">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" x2="12" y1="19" y2="22"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Reddy<span>Talk</span>.ai</span>
+                </a>
+
+                <ul class="nav-menu">
+                    <li><a href="#agents" class="nav-link">AI Agents</a></li>
+                    <li><a href="#smart-refill" class="nav-link">Smart Refill™</a></li>
+                    <li><a href="#features" class="nav-link">Features</a></li>
+                    <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                    <li><a href="#roi" class="nav-link">ROI Calculator</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="#" class="btn btn-outline">Log In</a>
+                    <a href="#" class="btn btn-primary">Get Started</a>
+                    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                        <div class="hamburger">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" id="mobileClose" aria-label="Close menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <ul class="mobile-nav-list">
+            <li><a href="#agents">AI Agents</a></li>
+            <li><a href="#smart-refill">Smart Refill™</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#roi">ROI Calculator</a></li>
+        </ul>
+        <a href="#" class="btn btn-primary">Get Started Free</a>
+        <a href="#" class="btn btn-outline">Log In</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span>🏆 #1 AI Receptionist with Smart Appointment Recovery</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Never Lose Revenue to <span class="highlight">Missed Calls</span> or <span class="highlight-gold">Cancellations</span>
+                    </h1>
+                    <p class="hero-description">
+                        AI-powered receptionist that answers calls 24/7, books appointments, and <strong>automatically fills cancelled slots</strong> with our revolutionary Smart Refill™ technology.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#" class="btn btn-gold btn-large">
+                            Start Free Trial
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="btn btn-outline btn-large">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                            Watch Demo
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">95<span class="gold">%</span></div>
+                            <div class="hero-stat-label">Slot Fill Rate</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">$<span class="gold">47K</span></div>
+                            <div class="hero-stat-label">Avg. Revenue Recovered/Year</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">&lt;15<span class="gold">min</span></div>
+                            <div class="hero-stat-label">Callback Response</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="phone-wrapper">
+                        <div class="phone-device">
+                            <div class="phone-screen">
+                                <div class="phone-header">
+                                    <h4>Smart Refill™ Active</h4>
+                                    <p>Recovering cancelled appointment</p>
+                                </div>
+                                <div class="phone-content">
+                                    <div class="caller-avatar">
+                                        <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/></svg>
+                                    </div>
+                                    <div class="caller-info">
+                                        <div class="caller-name">Reddy Agent</div>
+                                        <div class="caller-status">⚡ Filling Cancelled Slot</div>
+                                    </div>
+                                    <div class="recovery-list">
+                                        <div class="recovery-item">
+                                            <div class="recovery-icon emergency">!</div>
+                                            <div class="recovery-text"><strong>P1:</strong> Emergency patient contacted</div>
+                                        </div>
+                                        <div class="recovery-item">
+                                            <div class="recovery-icon waiting">⏱</div>
+                                            <div class="recovery-text"><strong>P2:</strong> Recent caller accepting...</div>
+                                        </div>
+                                        <div class="recovery-item">
+                                            <div class="recovery-icon success">✓</div>
+                                            <div class="recovery-text"><strong>Slot filled!</strong> $150 recovered</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Cards (hidden on mobile via CSS) -->
+                        <div class="float-card float-card-1">
+                            <div class="float-icon gold">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div class="float-text">
+                                <strong>$3,900/mo Saved</strong>
+                                <span>From filled cancellations</span>
+                            </div>
+                        </div>
+
+                        <div class="float-card float-card-2">
+                            <div class="float-icon green">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                            </div>
+                            <div class="float-text">
+                                <strong>95% Fill Rate</strong>
+                                <span>Smart priority queue</span>
+                            </div>
+                        </div>
+
+                        <div class="float-card float-card-3">
+                            <div class="float-icon purple">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="#635BFF" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                            </div>
+                            <div class="float-text">
+                                <strong>&lt;15 min Callback</strong>
+                                <span>Priority response</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Banner -->
+    <section class="premium-banner">
+        <div class="container">
+            <div class="premium-grid">
+                <div class="premium-content">
+                    <div class="premium-badge">★ Game-Changing Feature</div>
+                    <h2>Introducing <span class="gold">Smart Refill™</span> Technology</h2>
+                    <p>When a patient calls for a same-day appointment and you're full, most clinics lose that patient forever. When another patient cancels, that slot stays empty. <strong style="color: var(--white);">Double revenue loss.</strong></p>
+                    <p>Reddy Agent changes everything. It captures every turned-away patient, prioritizes them by urgency, and instantly fills cancelled slots.</p>
+                    <div class="premium-stats-row">
+                        <div class="premium-stat">
+                            <div class="premium-stat-value">27.6%</div>
+                            <div class="premium-stat-label">Calls Go Unanswered</div>
+                        </div>
+                        <div class="premium-stat">
+                            <div class="premium-stat-value">18%</div>
+                            <div class="premium-stat-label">Avg. No-Show Rate</div>
+                        </div>
+                        <div class="premium-stat">
+                            <div class="premium-stat-value">$47K</div>
+                            <div class="premium-stat-label">Annual Recovery</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="algo-card">
+                    <div class="algo-title">⚡ Smart Refill™ Algorithm</div>
+                    <div class="algo-steps">
+                        <div class="algo-step">
+                            <div class="algo-num">1</div>
+                            <div class="algo-text">
+                                <h4>Capture Waitlist</h4>
+                                <p>Patient info saved with urgency level</p>
+                            </div>
+                        </div>
+                        <div class="algo-step">
+                            <div class="algo-num">2</div>
+                            <div class="algo-text">
+                                <h4>Priority Queue</h4>
+                                <p>Emergency first → Recent callers next</p>
+                            </div>
+                        </div>
+                        <div class="algo-step">
+                            <div class="algo-num">3</div>
+                            <div class="algo-text">
+                                <h4>Instant Callback</h4>
+                                <p>Reddy calls waitlist when slot opens</p>
+                            </div>
+                        </div>
+                        <div class="algo-step">
+                            <div class="algo-num">4</div>
+                            <div class="algo-text">
+                                <h4>Revenue Recovered</h4>
+                                <p>Empty slot filled, clinic earns</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agents Section -->
+    <section class="section bg-light" id="agents">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Meet Your AI Team</span>
+                <h2 class="section-title">Five Specialized Agents Working Together</h2>
+                <p class="section-subtitle">Each AI agent is designed for a specific role, ensuring seamless patient communication and maximum revenue recovery.</p>
+            </div>
+
+            <!-- Reddy Hero Card -->
+            <div class="reddy-card">
+                <div class="reddy-ribbon">★ Premium</div>
+                <div class="reddy-grid">
+                    <div class="reddy-avatar">R</div>
+                    <div class="reddy-info">
+                        <h3>Reddy <span style="font-size: 1.25rem;">👑</span></h3>
+                        <p class="reddy-role">★ Smart Refill™ Agent • Premium</p>
+                        <p class="reddy-desc">The revenue recovery powerhouse. Captures patients turned away when you're full, maintains a smart priority queue, and instantly fills cancelled slots. Emergency patients first, then most recent callers (LIFO).</p>
+                    </div>
+                    <div class="reddy-stats">
+                        <div class="reddy-stat-item">
+                            <div class="value">95%</div>
+                            <div class="label">Fill Rate</div>
+                        </div>
+                        <div class="reddy-stat-item">
+                            <div class="value">&lt;15m</div>
+                            <div class="label">Response</div>
+                        </div>
+                        <div class="reddy-stat-item">
+                            <div class="value">$3.9K</div>
+                            <div class="label">Monthly</div>
+                        </div>
+                        <div class="reddy-stat-item">
+                            <div class="value">24/7</div>
+                            <div class="label">Monitoring</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Cards -->
+            <div class="agents-grid">
+                <div class="agent-card">
+                    <div class="agent-avatar">S</div>
+                    <h3 class="agent-name">Sumana</h3>
+                    <p class="agent-role">Primary Receptionist</p>
+                    <p class="agent-desc">Your front-line AI receptionist who answers every call with a warm, professional voice.</p>
+                    <ul class="agent-features">
+                        <li>24/7 call answering</li>
+                        <li>Patient verification</li>
+                        <li>Appointment scheduling</li>
+                        <li>FAQ handling</li>
+                    </ul>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-avatar">V</div>
+                    <h3 class="agent-name">Veena</h3>
+                    <p class="agent-role">Callback Specialist</p>
+                    <p class="agent-desc">Never lose a patient to a missed call. Veena follows up within 15 minutes.</p>
+                    <ul class="agent-features">
+                        <li>Missed call processing</li>
+                        <li>Voicemail transcription</li>
+                        <li>Proactive callbacks</li>
+                        <li>Patient re-engagement</li>
+                    </ul>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-avatar">S</div>
+                    <h3 class="agent-name">Satyam</h3>
+                    <p class="agent-role">Notification Manager</p>
+                    <p class="agent-desc">Keeps patients informed with timely SMS and email communications.</p>
+                    <ul class="agent-features">
+                        <li>Booking confirmations</li>
+                        <li>Appointment reminders</li>
+                        <li>Reschedule alerts</li>
+                        <li>Custom messaging</li>
+                    </ul>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-avatar">V</div>
+                    <h3 class="agent-name">Vishnu</h3>
+                    <p class="agent-role">Escalation Handler</p>
+                    <p class="agent-desc">Handles complex cases that need human expertise with seamless handoffs.</p>
+                    <ul class="agent-features">
+                        <li>Complex case routing</li>
+                        <li>Emergency detection</li>
+                        <li>Staff notifications</li>
+                        <li>Context preservation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How Reddy Works -->
+    <section class="reddy-algo-section" id="smart-refill">
+        <div class="container">
+            <div class="algo-grid">
+                <div class="algo-content">
+                    <h2>How <span class="gold">Reddy</span> Recovers Your Revenue</h2>
+                    <p>Traditional clinics lose revenue twice—once when they turn away patients, and again when appointments get cancelled. Reddy's LIFO algorithm solves both problems.</p>
+                    <div class="problem-solution">
+                        <div class="info-box problem">
+                            <h4>❌ The Problem</h4>
+                            <p>Patient calls → Clinic full → Patient leaves → Another patient cancels → Slot stays empty. Double loss: patient + revenue.</p>
+                        </div>
+                        <div class="info-box solution">
+                            <h4>✓ Reddy's Solution</h4>
+                            <p>Patient calls → Clinic full → Reddy saves contact + urgency → Cancellation detected → Reddy calls back in priority order → Slot filled in &lt;15 min.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="queue-visual">
+                    <div class="queue-title">📋 Smart Priority Queue</div>
+                    <div class="queue-list">
+                        <div class="queue-item">
+                            <div class="queue-priority p1">P1</div>
+                            <div class="queue-info">
+                                <strong>Maria S. (Emergency)</strong>
+                                <span>Severe pain • Called 2 min ago</span>
+                            </div>
+                            <div class="queue-action">Call First</div>
+                        </div>
+                        <div class="queue-item">
+                            <div class="queue-priority p2">P2</div>
+                            <div class="queue-info">
+                                <strong>John D. (Recent)</strong>
+                                <span>Checkup • Called 25 min ago</span>
+                            </div>
+                            <div class="queue-action">Call Next</div>
+                        </div>
+                        <div class="queue-item">
+                            <div class="queue-priority p3">P3</div>
+                            <div class="queue-info">
+                                <strong>Lisa K. (Earlier)</strong>
+                                <span>Follow-up • Called 3 hrs ago</span>
+                            </div>
+                            <div class="queue-action">In Queue</div>
+                        </div>
+                    </div>
+                    <div class="queue-arrow">↓</div>
+                    <div class="queue-result">
+                        <strong>✓ Slot Filled in 8 minutes</strong>
+                        <span>$150 revenue recovered</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section bg-light" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Powerful Features</span>
+                <h2 class="section-title">Everything You Need to Maximize Revenue</h2>
+                <p class="section-subtitle">From basic call handling to advanced revenue recovery, we've got you covered.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card premium">
+                    <div class="feature-icon gold">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <h3>Smart Refill™<span class="premium-tag">Premium</span></h3>
+                    <p>Automatically fill cancelled appointments by calling your waitlist in priority order. 95% fill rate.</p>
+                </div>
+                <div class="feature-card premium">
+                    <div class="feature-icon gold">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </div>
+                    <h3>Priority Queue<span class="premium-tag">Premium</span></h3>
+                    <p>LIFO algorithm ensures recent callers get priority—they're most likely to still need appointments.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon teal">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/>
+                        </svg>
+                    </div>
+                    <h3>24/7 Call Answering</h3>
+                    <p>Never miss another patient call. Our AI answers instantly, any time of day or night.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#635BFF" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </div>
+                    <h3>SMS & Email Reminders</h3>
+                    <p>Reduce no-shows with automated appointment reminders sent 24 hours and 2 hours before.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon orange">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#FF7A5C" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Patient Verification</h3>
+                    <p>HIPAA-compliant 3-step identity verification: Name, DOB, and last 4 of SSN.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#0A2540" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3>HIPAA Compliant</h3>
+                    <p>Enterprise-grade security with end-to-end encryption and complete audit logging.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Getting Started</span>
+                <h2 class="section-title">Up and Running in 48 Hours</h2>
+                <p class="section-subtitle">Simple setup, immediate results. No complex integrations required.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h3>Connect</h3>
+                    <p>Link your phone system and calendar. We handle the technical setup.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h3>Customize</h3>
+                    <p>Configure greetings, business hours, and appointment types.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h3>Train</h3>
+                    <p>AI learns your clinic's FAQs, doctors, and procedures.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <h3>Launch</h3>
+                    <p>Go live and start recovering revenue from day one.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section bg-cream" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Simple Pricing</span>
+                <h2 class="section-title">Choose Your Plan</h2>
+                <p class="section-subtitle">Transparent pricing with no hidden fees. Cancel anytime.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="plan-name">Bronze</h3>
+                    <p class="plan-desc">For small practices getting started</p>
+                    <div class="plan-price">
+                        <span class="price-currency">$</span>
+                        <span class="price-amount">499</span>
+                        <span class="price-period">/month</span>
+                    </div>
+                    <p class="plan-minutes">500 minutes included • $0.30/min overage</p>
+                    <ul class="plan-features">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Sumana (AI Receptionist)
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            24/7 Call Answering
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            SMS Confirmations
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Basic Dashboard
+                        </li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Get Started</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <h3 class="plan-name">Gold</h3>
+                    <p class="plan-desc">Maximum revenue recovery</p>
+                    <div class="plan-price">
+                        <span class="price-currency">$</span>
+                        <span class="price-amount">2,499</span>
+                        <span class="price-period">/month</span>
+                    </div>
+                    <p class="plan-minutes">5,000 minutes included • $0.20/min overage</p>
+                    <ul class="plan-features">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            All Silver Features
+                        </li>
+                        <li class="premium">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            ★ Reddy (Smart Refill™)
+                        </li>
+                        <li class="premium">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            ★ Priority Queue Algorithm
+                        </li>
+                        <li class="premium">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            ★ Revenue Recovery Analytics
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Dedicated Success Manager
+                        </li>
+                    </ul>
+                    <a href="#" class="btn btn-gold">Start Free Trial</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3 class="plan-name">Silver</h3>
+                    <p class="plan-desc">For growing practices</p>
+                    <div class="plan-price">
+                        <span class="price-currency">$</span>
+                        <span class="price-amount">999</span>
+                        <span class="price-period">/month</span>
+                    </div>
+                    <p class="plan-minutes">1,500 minutes included • $0.25/min overage</p>
+                    <ul class="plan-features">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            All Bronze Features
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Veena (Callback Agent)
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Email Notifications
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Vishnu (Escalations)
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Priority Support
+                        </li>
+                    </ul>
+                    <a href="#" class="btn btn-outline">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Calculator -->
+    <section class="roi-section" id="roi">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">See Your Savings</span>
+                <h2 class="section-title">ROI Calculator</h2>
+                <p class="section-subtitle">Calculate how much revenue Smart Refill™ can recover for your clinic.</p>
+            </div>
+
+            <div class="roi-card">
+                <div class="roi-grid">
+                    <div class="roi-inputs">
+                        <h4>Your Clinic Details</h4>
+                        <div class="input-group">
+                            <label for="dailyAppts">Daily Appointments</label>
+                            <input type="number" id="dailyAppts" value="25" min="1">
+                        </div>
+                        <div class="input-group">
+                            <label for="avgRevenue">Average Revenue per Visit ($)</label>
+                            <input type="number" id="avgRevenue" value="150" min="1">
+                        </div>
+                        <div class="input-group">
+                            <label for="cancelRate">Cancellation/No-Show Rate (%)</label>
+                            <input type="number" id="cancelRate" value="18" min="0" max="100">
+                        </div>
+                        <div class="input-group">
+                            <label for="turnedAway">Patients Turned Away Daily</label>
+                            <input type="number" id="turnedAway" value="5" min="0">
+                        </div>
+                    </div>
+                    <div class="roi-results">
+                        <h4>Your Potential Recovery</h4>
+                        <div class="result-row">
+                            <span class="result-label">Monthly Lost Revenue</span>
+                            <span class="result-value" id="lostRevenue">$16,875</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Smart Refill™ Recovery (95%)</span>
+                            <span class="result-value" id="recovered">$16,031</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Net Profit (After Gold Plan)</span>
+                            <span class="result-value" id="netProfit">$13,532</span>
+                        </div>
+                        <div class="result-row highlight">
+                            <span class="result-label">Annual ROI</span>
+                            <span class="result-value" id="annualROI">542%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compliance Section -->
+    <section class="section" id="compliance">
+        <div class="container">
+            <div class="compliance-grid">
+                <div class="compliance-content">
+                    <h2>Enterprise-Grade Security & Compliance</h2>
+                    <p>Your patients' data is protected by the highest security standards. We're fully HIPAA compliant and SOC 2 Type II certified, built on Microsoft Azure's secure infrastructure.</p>
+                    <div class="compliance-badges">
+                        <div class="compliance-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00D4AA" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <span>HIPAA Compliant</span>
+                        </div>
+                        <div class="compliance-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#635BFF" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>SOC 2 Type II</span>
+                        </div>
+                        <div class="compliance-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#0A2540" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <span>Azure Secured</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="security-card">
+                    <ul class="security-list">
+                        <li>
+                            <div class="security-icon">
+                                <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            </div>
+                            <div class="security-text">
+                                <strong>End-to-End Encryption</strong>
+                                <span>TLS 1.3 for all data in transit</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="security-icon">
+                                <svg viewBox="0 0 24 24" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                            </div>
+                            <div class="security-text">
+                                <strong>AES-256 Encryption</strong>
+                                <span>All PHI encrypted at rest</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="security-icon">
+                                <svg viewBox="0 0 24 24" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </div>
+                            <div class="security-text">
+                                <strong>Role-Based Access</strong>
+                                <span>Granular permissions for staff</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="security-icon">
+                                <svg viewBox="0 0 24 24" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+                            </div>
+                            <div class="security-text">
+                                <strong>Complete Audit Logs</strong>
+                                <span>Full tracking of all PHI access</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section bg-light">
+        <div class="container">
+            <h2>Stop Losing Revenue to Empty Slots</h2>
+            <p>Join healthcare practices recovering an average of $47,000/year with Smart Refill™ technology.</p>
+            <div class="cta-actions">
+                <a href="#" class="btn btn-gold btn-large">
+                    Start Free Trial
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#" class="btn btn-outline btn-large">Schedule a Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 24 24" stroke-width="2">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" x2="12" y1="19" y2="22"/>
+                            </svg>
+                        </div>
+                        <span class="logo-text">Reddy<span>Talk</span>.ai</span>
+                    </a>
+                    <p>AI-powered voice receptionist with Smart Refill™ technology. HIPAA compliant, 24/7 available, revenue recovering.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Smart Refill™</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">ROI Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">HIPAA Notice</a></li>
+                        <li><a href="#">BAA Request</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2025 ReddyTalk.ai. All rights reserved. Smart Refill™ is a trademark.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileClose = document.getElementById('mobileClose');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            mobileOverlay.classList.add('active');
+            mobileToggle.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            mobileToggle.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        mobileToggle.addEventListener('click', openMobileMenu);
+        mobileClose.addEventListener('click', closeMobileMenu);
+        mobileOverlay.addEventListener('click', closeMobileMenu);
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-nav-list a').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // ROI Calculator
+        function calculateROI() {
+            const dailyAppts = parseInt(document.getElementById('dailyAppts').value) || 25;
+            const avgRevenue = parseInt(document.getElementById('avgRevenue').value) || 150;
+            const cancelRate = parseInt(document.getElementById('cancelRate').value) || 18;
+            const turnedAway = parseInt(document.getElementById('turnedAway').value) || 5;
+
+            const workingDays = 22;
+            const monthlyCancellations = Math.round(dailyAppts * (cancelRate / 100) * workingDays);
+            const monthlyTurnedAway = turnedAway * workingDays;
+            const lostRevenue = (monthlyCancellations + monthlyTurnedAway) * avgRevenue;
+            const recovered = Math.round(lostRevenue * 0.95);
+            const planCost = 2499;
+            const netProfit = recovered - planCost;
+            const annualROI = Math.round(((netProfit * 12) / (planCost * 12)) * 100);
+
+            document.getElementById('lostRevenue').textContent = '$' + lostRevenue.toLocaleString();
+            document.getElementById('recovered').textContent = '$' + recovered.toLocaleString();
+            document.getElementById('netProfit').textContent = '$' + netProfit.toLocaleString();
+            document.getElementById('annualROI').textContent = annualROI + '%';
+        }
+
+        document.querySelectorAll('.roi-inputs input').forEach(input => {
+            input.addEventListener('input', calculateROI);
+        });
+
+        calculateROI();
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.agent-card, .feature-card, .pricing-card, .step-card, .reddy-card, .queue-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
